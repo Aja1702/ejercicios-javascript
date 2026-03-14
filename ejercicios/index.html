@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ejercicios de JavaScript</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			body {
+				font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+				background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+				min-height: 100vh;
+				padding: 40px 20px;
+			}
+			.container {
+				max-width: 800px;
+				margin: 0 auto;
+			}
+			h1 {
+				text-align: center;
+				color: white;
+				font-size: 2.5em;
+				margin-bottom: 10px;
+			}
+			.subtitle {
+				text-align: center;
+				color: #a0a0a0;
+				margin-bottom: 40px;
+				font-size: 1.1em;
+			}
+			.ejercicios-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 20px;
+			}
+			.ejercicio-card {
+				background: white;
+				border-radius: 15px;
+				padding: 25px;
+				text-decoration: none;
+				color: inherit;
+				transition:
+					transform 0.3s,
+					box-shadow 0.3s;
+				box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+			}
+			.ejercicio-card:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+			}
+			.card-icon {
+				font-size: 3em;
+				margin-bottom: 15px;
+			}
+			.card-title {
+				font-size: 1.3em;
+				font-weight: bold;
+				margin-bottom: 10px;
+				color: #333;
+			}
+			.card-desc {
+				color: #666;
+				font-size: 0.95em;
+				line-height: 1.5;
+			}
+			.card-number {
+				display: inline-block;
+				background: #4caf50;
+				color: white;
+				width: 30px;
+				height: 30px;
+				border-radius: 50%;
+				text-align: center;
+				line-height: 30px;
+				font-weight: bold;
+				margin-bottom: 10px;
+			}
+			footer {
+				text-align: center;
+				margin-top: 50px;
+				color: #666;
+				font-size: 0.9em;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>🚀 Ejercicios de JavaScript</h1>
+			<p class="subtitle">Selecciona un ejercicio para practicar</p>
+
+			<div class="ejercicios-grid">
+				<a href="ivadeunprecio.html" class="ejercicio-card">
+					<span class="card-number">1</span>
+					<div class="card-icon">🧾</div>
+					<div class="card-title">Calculadora de IVA</div>
+					<div class="card-desc">
+						Calcula el precio total de un producto sumando el IVA
+					</div>
+				</a>
+
+				<a href="poligono_cuadrado.html" class="ejercicio-card">
+					<span class="card-number">2</span>
+					<div class="card-icon">⬛</div>
+					<div class="card-title">Área y Perímetro</div>
+					<div class="card-desc">
+						Calcula el área y perímetro de un cuadrado
+					</div>
+				</a>
+
+				<a href="InteractividadNombre.html" class="ejercicio-card">
+					<span class="card-number">3</span>
+					<div class="card-icon">👋</div>
+					<div class="card-title">Saludo Interactivo</div>
+					<div class="card-desc">
+						Programa que saluda al usuario por su nombre
+					</div>
+				</a>
+
+				<a href="MediaNumber.html" class="ejercicio-card">
+					<span class="card-number">4</span>
+					<div class="card-icon">📊</div>
+					<div class="card-title">Media de 3 Números</div>
+					<div class="card-desc">
+						Calcula la media aritmética de tres números
+					</div>
+				</a>
+
+				<a href="UnidadeDeTiempo.html" class="ejercicio-card">
+					<span class="card-number">5</span>
+					<div class="card-icon">⏰</div>
+					<div class="card-title">Unidades de Tiempo</div>
+					<div class="card-desc">
+						Convierte horas, minutos y segundos a segundos totales
+					</div>
+				</a>
+
+				<a href="ConsumoCombustibleCoche.html" class="ejercicio-card">
+					<span class="card-number">6</span>
+					<div class="card-icon">⛽</div>
+					<div class="card-title">Gasto de Combustible</div>
+					<div class="card-desc">
+						Calcula el gasto de combustible de un viaje
+					</div>
+				</a>
+			</div>
+
+			<footer>
+				<p>Ejercicios de JavaScript - Aprendizaje interactivo</p>
+			</footer>
+		</div>
+	</body>
+</html>

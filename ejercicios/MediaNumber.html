@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ejercicio 4 - Media de 3 Números</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				max-width: 600px;
+				margin: 50px auto;
+				padding: 20px;
+				background-color: #f5f5f5;
+			}
+			.container {
+				background: white;
+				padding: 30px;
+				border-radius: 10px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+				text-align: center;
+			}
+			h1 {
+				color: #333;
+			}
+			.numeros-input {
+				display: flex;
+				gap: 10px;
+				justify-content: center;
+				margin: 20px 0;
+				flex-wrap: wrap;
+			}
+			.numeros-input input {
+				padding: 12px;
+				font-size: 18px;
+				width: 100px;
+				text-align: center;
+				border: 2px solid #e0e0e0;
+				border-radius: 8px;
+			}
+			.numeros-input input:focus {
+				border-color: #4caf50;
+				outline: none;
+			}
+			button {
+				padding: 15px 40px;
+				font-size: 18px;
+				background-color: #4caf50;
+				color: white;
+				border: none;
+				border-radius: 30px;
+				cursor: pointer;
+				transition: transform 0.2s;
+			}
+			button:hover {
+				transform: scale(1.05);
+			}
+			.resultado {
+				margin-top: 30px;
+				padding: 20px;
+				background-color: #e8f5e9;
+				border-radius: 10px;
+				font-size: 1.3em;
+			}
+			.resultado strong {
+				color: #2e7d32;
+			}
+			.calculo {
+				color: #666;
+				font-size: 0.9em;
+				margin-top: 10px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>Media de 3 Números</h1>
+			<p>Ingresa tres números para calcular su media:</p>
+
+			<div class="numeros-input">
+				<input type="number" id="num1" placeholder="Número 1" />
+				<input type="number" id="num2" placeholder="Número 2" />
+				<input type="number" id="num3" placeholder="Número 3" />
+			</div>
+
+			<button onclick="calcularMedia()">📊 Calcular Media</button>
+
+			<div class="resultado" id="resultado"></div>
+		</div>
+
+		<script>
+			function calcularMedia() {
+				let num1 = parseFloat(document.getElementById("num1").value);
+				let num2 = parseFloat(document.getElementById("num2").value);
+				let num3 = parseFloat(document.getElementById("num3").value);
+
+				if (isNaN(num1) || isNaN(num2) || isNaN(num3)) {
+					alert("Por favor, ingresa los tres números");
+					return;
+				}
+
+				// Calcular media
+				let media = (num1 + num2 + num3) / 3;
+
+				// Mostrar resultado
+				document.getElementById("resultado").innerHTML = `
+                    <p><strong>La media es:</strong> ${media.toFixed(2)}</p>
+                    <p class="calculo">(${num1} + ${num2} + ${num3}) ÷ 3 = ${media.toFixed(2)}</p>
+                `;
+			}
+		</script>
+	</body>
+</html>

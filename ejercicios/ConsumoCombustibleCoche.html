@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ejercicio 6 - Consumo de Combustible</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				max-width: 600px;
+				margin: 50px auto;
+				padding: 20px;
+				background-color: #f5f5f5;
+			}
+			.container {
+				background: white;
+				padding: 30px;
+				border-radius: 10px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+			}
+			h1 {
+				color: #333;
+				text-align: center;
+			}
+			.icono {
+				text-align: center;
+				font-size: 3em;
+				margin-bottom: 10px;
+			}
+			.form-group {
+				margin-bottom: 15px;
+			}
+			.form-group label {
+				display: block;
+				margin-bottom: 5px;
+				font-weight: bold;
+				color: #555;
+			}
+			.form-group input {
+				width: 100%;
+				padding: 12px;
+				font-size: 16px;
+				border: 2px solid #e0e0e0;
+				border-radius: 8px;
+				box-sizing: border-box;
+			}
+			.form-group input:focus {
+				border-color: #e63946;
+				outline: none;
+			}
+			button {
+				width: 100%;
+				padding: 15px;
+				font-size: 18px;
+				background-color: #e63946;
+				color: white;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				transition: background-color 0.2s;
+			}
+			button:hover {
+				background-color: #c1121f;
+			}
+			.resultado {
+				margin-top: 25px;
+				padding: 20px;
+				background-color: #ffe5e5;
+				border-radius: 10px;
+				border-left: 4px solid #e63946;
+			}
+			.resultado h3 {
+				margin-top: 0;
+				color: #c1121f;
+			}
+			.resultado p {
+				margin: 8px 0;
+				font-size: 1.1em;
+			}
+			.resultado .total {
+				margin-top: 15px;
+				padding-top: 15px;
+				border-top: 2px dashed #e63946;
+				font-size: 1.4em;
+				font-weight: bold;
+				color: #c1121f;
+			}
+			.info {
+				background-color: #e8f4f8;
+				padding: 10px;
+				border-radius: 5px;
+				font-size: 0.9em;
+				color: #555;
+				margin-bottom: 20px;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<div class="icono">⛽</div>
+			<h1>Calculadora de Gasto de Combustible</h1>
+
+			<div class="info">
+				Ingresa los datos de tu viaje para calcular el gasto estimado en
+				combustible.
+			</div>
+
+			<div class="form-group">
+				<label for="km">Kilómetros recorridos:</label>
+				<input type="number" id="km" placeholder="Ej: 150" />
+			</div>
+
+			<div class="form-group">
+				<label for="consumo">Consumo (litros por 100 km):</label>
+				<input type="number" id="consumo" placeholder="Ej: 7.5" step="0.1" />
+			</div>
+
+			<div class="form-group">
+				<label for="precio">Precio combustible (€/litro):</label>
+				<input type="number" id="precio" placeholder="Ej: 1.55" step="0.01" />
+			</div>
+
+			<button onclick="calcular()">💰 Calcular Gasto</button>
+
+			<div class="resultado" id="resultado"></div>
+		</div>
+
+		<script>
+			function calcular() {
+				let km = parseFloat(document.getElementById("km").value);
+				let consumo = parseFloat(document.getElementById("consumo").value);
+				let precio = parseFloat(document.getElementById("precio").value);
+
+				// Validar datos
+				if (isNaN(km) || isNaN(consumo) || isNaN(precio)) {
+					alert(
+						"Por favor, completa todos los campos con valores numéricos válidos",
+					);
+					return;
+				}
+
+				if (km <= 0 || consumo <= 0 || precio <= 0) {
+					alert("Todos los valores deben ser mayores que 0");
+					return;
+				}
+
+				// Cálculos
+				let consumoTotal = (km / 100) * consumo;
+				let costoTotal = consumoTotal * precio;
+
+				// Mostrar resultado
+				document.getElementById("resultado").innerHTML = `
+                    <h3>Resultado del cálculo</h3>
+                    <p><strong>Distancia:</strong> ${km.toLocaleString()} km</p>
+                    <p><strong>Consumo:</strong> ${consumo} L/100km</p>
+                    <p><strong>Precio combustible:</strong> ${precio.toFixed(2)} €/litro</p>
+                    <p><strong>Consumo total:</strong> ${consumoTotal.toFixed(2)} litros</p>
+                    <p class="total">Gasto total: ${costoTotal.toFixed(2)} €</p>
+                `;
+			}
+		</script>
+	</body>
+</html>

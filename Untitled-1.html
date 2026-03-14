@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prueba de Estilos Dinámicos</title>
+    <style>
+        body { transition: 0.5s; font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .caja { 
+            width: 200px; height: 200px; margin: 20px auto; 
+            border: 2px solid #000; display: flex; align-items: center; justify-content: center;
+        }
+    </style>
+</head>
+<body id="cuerpo">
+
+    <h1>Cambiando Estilos con JS</h1>
+    
+    <div id="miCaja" class="caja">¡Mírame cambiar!</div>
+
+    <button onclick="cambiarColor('lightblue')">Azul Clarito</button>
+    <button onclick="cambiarColor('lightgreen')">Verde Lima</button>
+    <button onclick="cambiarColor('tomato')">Rojo Tomate</button>
+
+    <script>
+        // Esta es la función mágica
+        function cambiarColor(colorcito) {
+            // Accedemos al estilo de fondo del elemento 'miCaja'
+            document.getElementById('miCaja').style.backgroundColor = colorcito;
+            
+            // También podemos cambiar el fondo de toda la página
+            document.getElementById('cuerpo').style.backgroundColor = '#f0f0f0';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ejercicio 2 - Área y Perímetro del Cuadrado</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				max-width: 600px;
+				margin: 50px auto;
+				padding: 20px;
+				background-color: #f5f5f5;
+			}
+			.container {
+				background: white;
+				padding: 30px;
+				border-radius: 10px;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+				text-align: center;
+			}
+			h1 {
+				color: #333;
+			}
+			.cuadrado-visual {
+				width: 150px;
+				height: 150px;
+				background-color: #3498db;
+				margin: 20px auto;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: white;
+				font-weight: bold;
+			}
+			.resultado {
+				margin-top: 20px;
+				padding: 15px;
+				background-color: #e3f2fd;
+				border-left: 4px solid #3498db;
+				font-size: 1.2em;
+				text-align: left;
+			}
+			.input-group {
+				margin: 15px 0;
+			}
+			input {
+				padding: 10px;
+				font-size: 16px;
+				width: 150px;
+				border: 1px solid #ddd;
+				border-radius: 5px;
+			}
+			button {
+				padding: 10px 25px;
+				font-size: 16px;
+				background-color: #3498db;
+				color: white;
+				border: none;
+				border-radius: 5px;
+				cursor: pointer;
+			}
+			button:hover {
+				background-color: #2980b9;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<h1>Área y Perímetro del Cuadrado</h1>
+			<p>Ingresa el lado del cuadrado:</p>
+
+			<div class="input-group">
+				<input type="number" id="lado" placeholder="Lado del cuadrado" />
+				<button onclick="calcular()">Calcular</button>
+			</div>
+
+			<div class="cuadrado-visual" id="cuadradoVisual"></div>
+
+			<div class="resultado" id="resultado"></div>
+		</div>
+
+		<script>
+			function calcular() {
+				let lado = parseFloat(document.getElementById("lado").value);
+
+				if (isNaN(lado) || lado <= 0) {
+					alert("Por favor, ingresa un número válido mayor que 0");
+					return;
+				}
+
+				// Calcular área y perímetro
+				let area = lado * lado;
+				let perimetro = lado * 4;
+
+				// Mostrar resultado
+				document.getElementById("resultado").innerHTML = `
+                    <p><strong>Lado:</strong> ${lado}</p>
+                    <p><strong>Área:</strong> ${area} (lado × lado)</p>
+                    <p><strong>Perímetro:</strong> ${perimetro} (lado × 4)</p>
+                `;
+
+				// Actualizar visualización del cuadrado
+				let visual = document.getElementById("cuadradoVisual");
+				visual.style.width = Math.min(lado * 3, 200) + "px";
+				visual.style.height = Math.min(lado * 3, 200) + "px";
+				visual.textContent = "Lado: " + lado;
+			}
+		</script>
+	</body>
+</html>
